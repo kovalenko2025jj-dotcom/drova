@@ -184,7 +184,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
 .calc{padding-bottom:56px}
 .calc .grid{--e:0px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .calc .rail{pointer-events:none}.calc .rail::after{content:"";display:block;height:var(--e)}.calc .view{pointer-events:auto}.calc .panel{margin-top:calc(var(--e)*-1)}
-.calc .view{position:sticky;top:0;z-index:2;height:clamp(240px,42svh,400px);margin:8px calc(var(--gut)*-1) 0;touch-action:pan-y;background:var(--cream);border-bottom:1px solid var(--line)}.calc .view .still{object-fit:contain;transition:opacity .35s}.calc .view.live .still{opacity:0;transition:opacity .22s}.calc .view>.gl3{transition:opacity .22s}.calc .view .old.go{opacity:0}
+.calc .view{position:sticky;top:0;z-index:2;height:clamp(240px,calc(var(--vh)*.42),400px);margin:8px calc(var(--gut)*-1) 0;touch-action:pan-y;background:var(--cream);border-bottom:1px solid var(--line)}.calc .view .still{object-fit:contain;transition:opacity .35s}.calc .view.live .still{opacity:0;transition:opacity .22s}.calc .view>.gl3{transition:opacity .22s}.calc .view .old.go{opacity:0}
 #cModeT{margin-top:8px}
 .panel{background:var(--cream);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:20px 16px;display:flex;flex-direction:column}.panel>*+*{margin-top:20px}
 .panel legend,.panel .lab{font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;width:100%}
@@ -218,6 +218,17 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
 .now b{font:800 20px/1.1 var(--font-display);white-space:nowrap}
 .panel .send{display:grid;gap:8px}
 .panel .send .btn{width:100%;padding-inline:12px}
+.back{--ink:#1E1B17;--ink-muted:#6E6254;--line:#DDD2BF;color:var(--ink);display:grid;gap:12px}
+.back label{font-weight:600}.back .ln2{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+.back input[type=tel]{-webkit-appearance:none;appearance:none;flex:1 1 168px;width:100%;min-width:0;height:53px;margin:0;padding:0 14px;border:0;border-radius:var(--radius-md);background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:600 17px/1.2 var(--font-sans);font-variant-numeric:tabular-nums lining-nums;transition:box-shadow .2s}
+.back input::placeholder{color:var(--ink-muted);opacity:1;font-weight:400}.back input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--danger)}
+.back .btn{flex:1 0 auto;padding-inline:16px;font-size:15px}.back .btn:disabled{cursor:default}
+.back .bad{color:var(--danger)}.back .note{color:var(--ink);font-size:16px}.back .small a{font-weight:600;white-space:nowrap}
+.back.done label,.back.done .ln2{display:none}.back.done{align-content:center}.back.done .small{font:600 18px/1.4 var(--font-sans);color:var(--ink)}
+.back .fix{display:block;min-height:44px;font:400 14px/1.5 var(--font-sans);color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px}
+.panel>.back{border-top:1px solid var(--line);padding-top:20px}
+.back.card{background:var(--cream);border-radius:var(--radius-lg);padding:20px;margin-top:12px}.back.card label span{display:block;font-weight:400;margin-top:4px}
+.typing .dock{transform:translateY(110%);visibility:hidden}
 .fuel .lead{margin-top:12px}
 .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .goods .pic{aspect-ratio:5/4}
@@ -338,7 +349,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
 .zoom .z{width:56px;height:56px}.zoom .l{left:24px}.zoom .r{right:24px}
 .faq .grid{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start}.faq h2{position:sticky;top:calc(var(--head) + 40px)}.faq .list{margin:0}.faq summary{font-size:20px;min-height:76px}
 .end .throw{bottom:48px}.end .deg{flex:none;order:3}.end .deg span{padding:16px 20px;font-size:16px}
-.contact{padding-top:80px}.contact .calls{grid-template-columns:1fr 1fr;gap:24px}.contact .calls a{font-size:32px;padding:32px}
+.contact{padding-top:80px}.contact .calls{grid-template-columns:1fr 1fr;gap:24px}.contact .calls a{font-size:32px;padding:32px}.back.card{margin-top:24px;padding:28px 32px}
 .foot{padding:32px 0 56px;margin-top:64px;grid-template-columns:auto 1fr auto;gap:40px}.foot img{width:120px}.foot>div,.foot>p{grid-column:auto}
 }
 @media(min-width:768px) and (max-width:1099px){
@@ -357,8 +368,9 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
 .goods{gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}.goods .big{grid-row:1/3}.goods .big .pic{flex:1 1 auto;aspect-ratio:auto;min-height:300px}.goods .big .pic img{position:absolute;left:0;top:0}.goods .big .bd{flex:none}.goods .big .muted{min-height:2.8em}.goods .row .pic{flex-basis:44%;min-height:252px}.both{margin-top:24px}
 .chan .grid{gap:96px}
 }
+@media(min-width:960px){.back.card{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:8px 40px}.back.card label{grid-row:1/3;align-self:center}.back.card>.small{grid-column:2}.back.card.done>.small{grid-column:1/-1}}
 @media(max-width:379px){.sumbar #barTg{padding:0 11px}}
-@media(max-width:359px){.dock .btn{font-size:15px;padding:0 6px}.display{font-size:36px}.h1{font-size:30px}.brand span{display:none}.goods .row .pic{flex-basis:104px}.goods .bd{padding:12px 10px}.goods .h3{font-size:16px}.stp{grid-template-columns:42px 26px 42px}.onep{font-size:15px}.onep b{font-size:20px}.hero .cta .btn{font-size:15px;gap:8px;padding:0 4px}.sumbar b{font-size:18px}.sumbar #barTg{padding:0 12px}.sumbar #barTg svg{display:none}}
+@media(max-width:359px){.contact .calls a{font-size:20px;padding:20px 16px}.dock .btn{font-size:15px;padding:0 6px}.display{font-size:36px}.h1{font-size:30px}.brand span{display:none}.goods .row .pic{flex-basis:104px}.goods .bd{padding:12px 10px}.goods .h3{font-size:16px}.stp{grid-template-columns:42px 26px 42px}.onep{font-size:15px}.onep b{font-size:20px}.hero .cta .btn{font-size:15px;gap:8px;padding:0 4px}.sumbar b{font-size:18px}.sumbar #barTg{padding:0 12px}.sumbar #barTg svg{display:none}}
 @media(max-height:620px) and (max-width:767px){.hero .lead{font-size:16px}.hero h1{margin:12px 0 8px}.hero .cta,.onep{margin-top:12px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-height:500px){
@@ -469,6 +481,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
         <p class="tot" id="tot" aria-live="polite"><span><b class="strong">Разом</b> <span class="muted" id="sNote">з доставкою</span></span><b class="num" id="sTot">13 300 грн</b></p>
         <p class="now"><span>Зараз платите</span><b class="num">0 грн</b></p>
         <div class="send"><a class="btn" id="sTg" href="https://t.me/+380932802323" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Замовити в Telegram</a><a class="btn ghost" href="tel:+380689239282"><svg aria-hidden="true"><use href="#i-tel"/></svg>068 923 92 82</a><p class="small muted">Повідомлення вже складене, лишиться натиснути «Надіслати». Остаточну суму підтвердимо за телефоном.</p></div>
+        <form class="back" data-from="calc" novalidate hidden><label for="bTel1">Або залиште номер, передзвонимо</label><div class="ln2"><input id="bTel1" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" maxlength="24" placeholder="067 123 45 67" aria-describedby="bMsg1"><button class="btn tone" type="submit">Передзвоніть мені</button></div><input class="vh" name="b_hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="small muted" id="bMsg1" aria-live="polite">Ваш розрахунок побачимо разом із&nbsp;номером.</p></form>
       </div>
     </div>
   </div>
@@ -564,6 +577,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
   <div class="contact" id="kontakty"><div class="w">
     <h2 class="h1 words">Один дзвінок, і&nbsp;зима не&nbsp;страшна</h2>
     <div class="calls"><a class="rv num" href="tel:+380689239282">+380 (68) 923 92 82<svg aria-hidden="true"><use href="#i-tel"/></svg></a><a class="rv num" style="--d:1" href="tel:+380932802323">+380 (93) 280 23 23<svg aria-hidden="true"><use href="#i-tel"/></svg></a></div>
+    <form class="back card" data-from="end" novalidate hidden><label for="bTel2"><b class="h3">Передзвонити вам?</b><span>Залиште номер, ми&nbsp;зателефонуємо.</span></label><div class="ln2"><input id="bTel2" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" maxlength="24" placeholder="067 123 45 67" aria-describedby="bMsg2"><button class="btn tone" type="submit">Передзвоніть мені</button></div><input class="vh" name="b_hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="small muted" id="bMsg2" aria-live="polite">Номер потрібен лише для&nbsp;дзвінка.</p></form>
     <div class="msg"><a href="https://t.me/+380932802323" target="_blank" rel="noopener"><i style="background:var(--telegram)"><svg aria-hidden="true"><use href="#i-tg"/></svg></i>Написати в Telegram</a><a href="viber://chat?number=%2B380932802323"><i style="background:var(--viber)"><svg aria-hidden="true"><use href="#i-vb"/></svg></i>Написати у Viber</a><a href="https://t.me/drova_kamenskoe" target="_blank" rel="noopener"><i style="background:var(--telegram)"><svg aria-hidden="true"><use href="#i-tg"/></svg></i>Канал з акціями</a></div>
     <footer class="foot"><picture><source type="image/avif" srcset="i/logo-300.17a71f.avif"><source type="image/webp" srcset="i/logo-300.ec5e1d.webp"><img src="i/logo-300.ec5e1d.webp" width="360" height="397" alt="Логотип Дрова-Кам'янське" loading="lazy" decoding="async"></picture><div><p class="h3">Дрова-Кам'янське</p><p class="muted" style="margin-top:4px">Ваше тепло — наша турбота</p><p class="small muted" style="margin-top:4px">дрова · вугілля · торфобрикет</p></div><p class="small muted">м.&nbsp;Кам'янське, правий&nbsp;берег</p></footer>
   </div></div>
@@ -575,7 +589,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.52em;margin-left:.04em}
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Фото" hidden><div class="slide" id="zSlide"></div><p class="cap small" id="zCap" aria-live="polite"></p><button type="button" class="z x" id="zX" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><button type="button" class="z l" id="zL" aria-label="Попереднє фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="z r" id="zR" aria-label="Наступне фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <canvas class="spark" id="spark" aria-hidden="true"></canvas>
 <script>
-const IMG={"frost":["i/frost-560.5c90ca.avif","i/frost-560.5a402b.webp"],"t_end":["i/t_end-560.2b7816.avif","i/t_end-560.7965a7.webp"],"t_bark":["i/t_bark-560.df4c16.avif","i/t_bark-560.552829.webp"],"t_split":["i/t_split-512.2c1a49.avif","i/t_split-512.1086ac.webp"],"fl_stove":["i/fl_stove-0.ba05f8.avif","i/fl_stove-0.a3a95f.webp"],"fi_stove_F":["i/fi_stove_F-0.907fc7.avif","i/fi_stove_F-0.56c2b6.webp"],"fi_stove_E":["i/fi_stove_E-0.d47773.avif","i/fi_stove_E-0.6b1cc5.webp"],"fl_pit":["i/fl_pit-0.ad3e27.avif","i/fl_pit-0.5b04ac.webp"],"fi_pitW_F":["i/fi_pitW_F-0.90a6cd.avif","i/fi_pitW_F-0.1bb636.webp"],"fi_pitW_E":["i/fi_pitW_E-0.4accba.avif","i/fi_pitW_E-0.5358b6.webp"],"fi_pitT_F":["i/fi_pitT_F-0.56e19c.avif","i/fi_pitT_F-0.b70b3c.webp"],"fi_pitT_E":["i/fi_pitT_E-0.3da96c.avif","i/fi_pitT_E-0.dd3180.webp"],"fi_pit_M":["i/fi_pit_M-0.205c1d.avif","i/fi_pit_M-0.770e60.webp"],"fi_pit_N":["i/fi_pit_N-0.8586b4.avif","i/fi_pit_N-0.cc88a2.webp"],"logs":["i/logs-0.663319.avif","i/logs-0.629758.webp"],"w_akacia":["i/w_akacia-360.5960cc.avif","i/w_akacia-360.aeca41.webp"],"w_dub":["i/w_dub-360.f7e866.avif","i/w_dub-360.55ec0d.webp"],"w_sosna":["i/w_sosna-360.02b7d1.avif","i/w_sosna-360.d7fa98.webp"],"w_topolya":["i/w_topolya-360.3ac856.avif","i/w_topolya-360.f3544c.webp"],"w_mix":["i/w_mix-360.2fceaa.avif","i/w_mix-360.e25bfe.webp"],"tr_02":["i/tr_02-780.2d34f2.avif","i/tr_02-780.e26b0f.webp"],"tr_03":["i/tr_03-780.9d2fc7.avif","i/tr_03-780.66d972.webp"],"tr_04":["i/tr_04-780.e6638b.avif","i/tr_04-780.12fbcd.webp"],"tr_05":["i/tr_05-780.bb3798.avif","i/tr_05-780.e4ecaf.webp"],"tr_06":["i/tr_06-780.1236f8.avif","i/tr_06-780.ff1b42.webp"],"tr_12":["i/tr_12-780.fc05a7.avif","i/tr_12-780.9200e5.webp"],"tr_13":["i/tr_13-780.703208.avif","i/tr_13-780.793e08.webp"],"tr_14":["i/tr_14-780.2cf8be.avif","i/tr_14-780.b34342.webp"],"tr_15":["i/tr_15-780.6dd5d9.avif","i/tr_15-780.119740.webp"],"tr_16":["i/tr_16-780.c805de.avif","i/tr_16-780.82c63d.webp"],"clip_v":"i/clip.fc33b3.mp4"},MODS={"three":"m/three.3cfc83.js","kit":"m/kit.16359a.js","fire":"m/fire.c54825.js","path":"m/path.1d12c4.js","rest":"m/rest.84bd81.js","frost":"m/frost.e73247.js"},AV_TEST='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALG1kYXQSAAoIGAR9ogIaDQgyFhrHh4XhzDDDAoAAAJA1jjohUp8w+DM=';
+const IMG={"frost":["i/frost-560.5c90ca.avif","i/frost-560.5a402b.webp"],"t_end":["i/t_end-560.2b7816.avif","i/t_end-560.7965a7.webp"],"t_bark":["i/t_bark-560.df4c16.avif","i/t_bark-560.552829.webp"],"t_split":["i/t_split-512.2c1a49.avif","i/t_split-512.1086ac.webp"],"fl_stove":["i/fl_stove-0.ba05f8.avif","i/fl_stove-0.a3a95f.webp"],"fi_stove_F":["i/fi_stove_F-0.907fc7.avif","i/fi_stove_F-0.56c2b6.webp"],"fi_stove_E":["i/fi_stove_E-0.d47773.avif","i/fi_stove_E-0.6b1cc5.webp"],"fl_pit":["i/fl_pit-0.ad3e27.avif","i/fl_pit-0.5b04ac.webp"],"fi_pitW_F":["i/fi_pitW_F-0.90a6cd.avif","i/fi_pitW_F-0.1bb636.webp"],"fi_pitW_E":["i/fi_pitW_E-0.4accba.avif","i/fi_pitW_E-0.5358b6.webp"],"fi_pitT_F":["i/fi_pitT_F-0.56e19c.avif","i/fi_pitT_F-0.b70b3c.webp"],"fi_pitT_E":["i/fi_pitT_E-0.3da96c.avif","i/fi_pitT_E-0.dd3180.webp"],"fi_pit_M":["i/fi_pit_M-0.205c1d.avif","i/fi_pit_M-0.770e60.webp"],"fi_pit_N":["i/fi_pit_N-0.8586b4.avif","i/fi_pit_N-0.cc88a2.webp"],"logs":["i/logs-0.663319.avif","i/logs-0.629758.webp"],"w_akacia":["i/w_akacia-360.5960cc.avif","i/w_akacia-360.aeca41.webp"],"w_dub":["i/w_dub-360.f7e866.avif","i/w_dub-360.55ec0d.webp"],"w_sosna":["i/w_sosna-360.02b7d1.avif","i/w_sosna-360.d7fa98.webp"],"w_topolya":["i/w_topolya-360.3ac856.avif","i/w_topolya-360.f3544c.webp"],"w_mix":["i/w_mix-360.2fceaa.avif","i/w_mix-360.e25bfe.webp"],"tr_02":["i/tr_02-780.2d34f2.avif","i/tr_02-780.e26b0f.webp"],"tr_03":["i/tr_03-780.9d2fc7.avif","i/tr_03-780.66d972.webp"],"tr_04":["i/tr_04-780.e6638b.avif","i/tr_04-780.12fbcd.webp"],"tr_05":["i/tr_05-780.bb3798.avif","i/tr_05-780.e4ecaf.webp"],"tr_06":["i/tr_06-780.1236f8.avif","i/tr_06-780.ff1b42.webp"],"tr_12":["i/tr_12-780.fc05a7.avif","i/tr_12-780.9200e5.webp"],"tr_13":["i/tr_13-780.703208.avif","i/tr_13-780.793e08.webp"],"tr_14":["i/tr_14-780.2cf8be.avif","i/tr_14-780.b34342.webp"],"tr_15":["i/tr_15-780.6dd5d9.avif","i/tr_15-780.119740.webp"],"tr_16":["i/tr_16-780.c805de.avif","i/tr_16-780.82c63d.webp"],"clip_v":"i/clip.fc33b3.mp4"},MODS={"three":"m/three.3cfc83.js","kit":"m/kit.16359a.js","fire":"m/fire.c54825.js","path":"m/path.1d12c4.js","rest":"m/rest.84bd81.js","frost":"m/frost.e73247.js"},AV_TEST='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALG1kYXQSAAoIGAR9ogIaDQgyFhrHh4XhzDDDAoAAAJA1jjohUp8w+DM=',CALLBACK="soon";
 </script>
 <script>
 'use strict';
@@ -650,7 +664,7 @@ const Sparks = {
     if (this.p.length) requestAnimationFrame(q => this.step(q)); else { this.on = false; g.clearRect(0, 0, View.w, View.h); }
   }
 };
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.btn:not(.ghost):not(.sq),.icon-btn'); if (b) { const r = b.getBoundingClientRect(); Sparks.burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); } });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.btn:not(.ghost):not(.sq):not([type=submit]),.icon-btn'); if (b) { const r = b.getBoundingClientRect(); Sparks.burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); } });
 
 /* headings rise word by word, blocks rise from below */
 safe('words', () => {
@@ -749,6 +763,34 @@ safe('still', () => {
 });
 
 safe('goods', () => { $('#gTg').href = 'https://t.me/+380932802323?text=' + encodeURIComponent('Добрий день! Цікавить вугілля або торфобрикет. Підкажіть, будь ласка, що є і коли зможете привезти?'); });
+
+/* ---- call me back: one field, the calculation goes along with the number ---- */
+safe('back', () => {
+  if (!CALLBACK || !window.fetch) return; let used = false; const truck = $('#calcView'); Order.on(() => { used = true; });
+  /* 067…, 38067…, +380 067…, 67… and numbers of other countries with a plus; empty when it is not a number */
+  const norm = s => { let d = s.replace(/\D/g, ''); const far = /^\s*(\+|00)/.test(s); if (/^3800\d{9}$/.test(d)) d = '380' + d.slice(4); else if (/^0[1-9]\d{8}$/.test(d)) d = '38' + d; else if (/^80[1-9]\d{8}$/.test(d)) d = '3' + d; else if (!far && /^[1-9]\d{8}$/.test(d)) d = '380' + d; if (far) d = d.replace(/^00/, ''); return /^380[1-9]\d{8}$/.test(d) || far && !/^380/.test(d) && d.length > 9 && d.length < 16 ? d : ''; };
+  const nice = d => /^380/.test(d) ? d.slice(2).replace(/(\d{3})(\d{3})(\d\d)(\d\d)/, `$1${nb}$2${nb}$3${nb}$4`) : '+' + d, rest = t => new Promise(ok => setTimeout(ok, t));
+  const post = body => { const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 15000), end = () => clearTimeout(t); return fetch(CALLBACK, { method: 'POST', body, signal: c ? c.signal : undefined }).then(r => r.json()).then(j => { end(); return j; }, e => { end(); throw e; }); };
+  for (const f of $$('.back')) {
+    const inp = $('input[type=tel]', f), b = $('button', f), p = $('.small', f), was = p.innerHTML, name = b.textContent; let busy = false; f.hidden = false;
+    const say = (h, bad, note) => { p.innerHTML = h; p.classList.toggle('bad', !!bad); p.classList.toggle('note', !!note); }, clear = () => { if (/bad|note/.test(p.className)) { say(was); inp.removeAttribute('aria-invalid'); } }, call = '<a href="tel:+380689239282">068' + nb + '923' + nb + '92' + nb + '82</a>';
+    inp.addEventListener('input', clear); inp.addEventListener('blur', () => { const n = norm(inp.value); if (n) inp.value = nice(n).replace(/\u00a0/g, ' '); });
+    f.addEventListener('submit', e => {
+      e.preventDefault(); if (busy) return; const n = norm(inp.value); if (!n) { inp.setAttribute('aria-invalid', 'true'); say('Перевірте номер: потрібно 10 цифр, наприклад 067' + nb + '123' + nb + '45' + nb + '67.', true); inp.focus(); return; }
+      if (CALLBACK === 'soon') { clear(); inp.blur(); say('Форма запрацює трохи згодом. Поки що подзвоніть: ' + call, false, true); return; }
+      busy = true; b.style.minWidth = b.offsetWidth + 'px'; b.disabled = true; b.textContent = 'Надсилаємо…'; clear(); inp.blur(); const o = Order, calc = f.dataset.from === 'calc' || used;
+      const body = JSON.stringify({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 9), tel: n, from: f.dataset.from, hp: f.elements.b_hp.value, order: calc ? { w: o.wood, m: o.mode, v: o.vol, z: o.zone, c: o.coal, p: o.peat, s: $('#sTot').val } : null });
+      /* the same request may be repeated: the receiver knows it by its id and never passes it on twice */
+      const go = k => post(body).catch(x => { if (!k) throw x; return rest(1600).then(() => go(k - 1)); });
+      go(2).then(j => { if (!j.ok) throw new Error('refused'); f.style.minHeight = f.offsetHeight + 'px'; f.classList.add('done'); const q = f.getBoundingClientRect(); if (q.top < View.h && q.bottom > 0) Sparks.burst(q.left + q.width / 2, q.top + q.height * .6, 26); say(`Дякуємо! Передзвонимо на <span class="nw">${nice(n)}.</span><button type="button" class="fix">Виправити номер</button>`); $('.fix', p).addEventListener('click', () => { f.classList.remove('done'); f.style.minHeight = ''; say(was); inp.focus(); }); })
+        .catch(() => say('Не надіслалося. Спробуйте ще раз або подзвоніть: ' + call, true)).then(() => { busy = false; b.disabled = false; b.textContent = name; b.style.minWidth = ''; });
+    });
+    /* some phones make the window lower for the keyboard: the page above keeps its size and the field stays in sight */
+    inp.addEventListener('focus', () => { if (!TOUCH) return; clearTimeout(f.off); if (!html.classList.contains('typing')) { const q = document.createElement('i'); q.style.cssText = 'position:absolute;visibility:hidden;height:var(--vh)'; document.body.append(q); html.style.setProperty('--vh', q.getBoundingClientRect().height + 'px'); q.remove(); truck.style.height = truck.offsetHeight + 'px'; } html.classList.add('typing'); });
+    inp.addEventListener('blur', () => { f.off = setTimeout(() => { if (document.activeElement && document.activeElement.type === 'tel') return; html.style.removeProperty('--vh'); truck.style.height = ''; html.classList.remove('typing'); }, 500); });
+    View.onSize(() => { if (document.activeElement === inp) requestAnimationFrame(() => { const r = inp.getBoundingClientRect(); if (r.top < 60 || r.bottom > View.h - 70) window.scrollBy(0, r.top - View.h * .4); }); });
+  }
+});
 
 /* ---- wood species: words and prices work at once, the fire comes a moment later ---- */
 const Pick = { cb: null };
