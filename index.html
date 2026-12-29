@@ -814,6 +814,7 @@ safe('arrival', () => {
   const gate = Promise.race([loaded, new Promise(ok => setTimeout(ok, 8000))]).then(() => { if (Net.judge()) html.classList.add('flat', 'nofire'); else if (GL() > 1 && !CALM) { let set = false; View.onSize(() => { if (set || !View.w) return; set = true; $('#pathTrack').style.height = `calc(var(--vh) * ${View.w < 768 ? 4.7 : 5.2})`; }); } });
   const go = n => gate.then(() => Net.weak && n !== 'rest' ? 0 : Go[n]()).catch(bad(n));
   near($('#rozrahunok'), '80% 0px', () => go('kit')); near($('#porody'), '80% 0px', () => go('fire')); near($('#vohon'), '120% 0px', () => go('fire')); near($('#shlyah'), '220% 0px', () => go('path')); near($('#palyvo'), '100% 0px', () => go('rest'));
+  if (self !== top) $$('img[loading=lazy]').forEach(i => near(i, '200% 0px', () => { i.loading = 'eager'; }));
   if (CALM) html.classList.add('flat');
   gate.then(() => { if (Net.weak) return; go('frost').then(() => later(() => go('kit').then(() => go('fire')).then(() => go('rest')))); });
   /* without 3D the photographs of the truck are fetched one by one beforehand, so the slider answers at once */
